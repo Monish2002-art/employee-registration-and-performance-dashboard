@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>PeopleOS — Employee management</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PeopleOS home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10L16 3Z"/><path d="m10 17 4 4 8-9"/></svg></span>
+        <span class="brand-copy"><strong>people<span>os</span></strong><small>PEOPLE OPERATIONS</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-view="employees"><span class="nav-icon">♙</span>Employees<span class="nav-count" id="nav-employee-count">1</span></button>
+        <button class="nav-link" data-view="performance"><span class="nav-icon">↗</span>Performance</button>
+        <button class="nav-link" data-view="people"><span class="nav-icon">◷</span>Leave &amp; payroll</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-spark">✳</div>
+          <strong>People, in sync.</strong>
+          <p>Your team data, all in one place.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar avatar-indigo">PO</div>
+          <div class="profile-copy"><strong>People admin</strong><span>Workspace owner</span></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="today-label"><span class="status-dot"></span>All systems operational</div>
+          <button class="icon-button" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">PO</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow" id="page-eyebrow">PEOPLE OVERVIEW</p>
+            <h1 id="page-title">Good morning <span class="wave">✳</span></h1>
+            <p class="heading-subtitle" id="page-subtitle">A clear view of your people, performance, and progress.</p>
+          </div>
+          <button class="button button-primary" id="add-employee"><span class="button-plus">＋</span> Add employee</button>
+        </section>
+
+        <section class="stats-grid" id="stats-grid" aria-label="Team summary"></section>
+
+        <section class="overview-grid" id="overview-panels">
+          <article class="panel performance-panel">
+            <div class="panel-heading">
+              <div><p class="panel-kicker">TEAM HEALTH</p><h2>Performance overview</h2></div>
+              <button class="quiet-button" data-open-view="performance">View report <span>↗</span></button>
+            </div>
+            <div class="chart-summary"><strong id="average-score">—</strong><span class="positive-chip">team average</span></div>
+            <div class="chart-area" id="performance-chart"></div>
+            <div class="chart-legend"><span><i class="legend-dot indigo"></i>Team performance</span><span class="chart-footnote">Scores out of 100</span></div>
+          </article>
+          <article class="panel department-panel">
+            <div class="panel-heading">
+              <div><p class="panel-kicker">YOUR PEOPLE</p><h2>By department</h2></div>
+              <span class="soft-icon">◈</span>
+            </div>
+            <div class="department-chart" id="department-chart"></div>
+            <div class="department-foot"><span class="legend-dot indigo"></span><span>People across your teams</span></div>
+          </article>
+        </section>
+
+        <section class="panel directory-panel" id="directory-panel">
+          <div class="panel-heading directory-heading">
+            <div><p class="panel-kicker" id="directory-kicker">THE PEOPLE</p><h2 id="directory-title">Your team</h2></div>
+            <div class="table-tools">
+              <label class="search-box"><span>⌕</span><input id="employee-search" type="search" placeholder="Search people..." aria-label="Search employees"></label>
+              <select id="department-filter" class="filter-select" aria-label="Filter by department">
+                <option value="all">All departments</option>
+                <option value="engineer">Engineering</option>
+                <option value="design">Design</option>
+                <option value="product">Product</option>
+                <option value="hr">People &amp; HR</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="employee-table-head"></thead>
+              <tbody id="employee-table-body"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="employee-count-label">Showing employees</span><span class="footer-note">People are your greatest asset <b>✳</b></span></div>
+        </section>
+        <footer class="page-footer"><span>PeopleOS <span class="footer-separator">·</span> Employee workspace</span><span>Made for people, by people <b>♥</b></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <div class="modal-symbol" id="modal-symbol">✳</div>
+      <p class="panel-kicker" id="modal-kicker">PEOPLEOS</p>
+      <h2 id="modal-title">Add a teammate</h2>
+      <p class="modal-description" id="modal-description">Bring someone new into your workspace.</p>
+      <form id="modal-form"></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
